@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:controller="com.studentmanagementsystem.controller.MainController" xmlns:fx="http://javafx.com/fxml">
+    <top>
+        <VBox styleClass="header">
+            <Label text="University Management System" styleClass="header-title"/>
+            <HBox spacing="15" styleClass="nav-bar">
+                <Button text="Home" onAction="#showHomePane" styleClass="nav-button"/>
+                <Button text="Students" onAction="#showStudentPane" styleClass="nav-button"/>
+                <Button text="Lecturers" onAction="#showLecturerPane" styleClass="nav-button"/>
+                <Button text="Manager" onAction="#showManagerPane" styleClass="nav-button"/>
+                <Button text="Timetable" onAction="#showTimetablePane" styleClass="nav-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <StackPane prefWidth="900.0" prefHeight="600.0">
+            <VBox fx:id="homePane" visible="true" managed="true" alignment="CENTER" spacing="20">
+                <Label text="Welcome to the University Management System" styleClass="section-title"/>
+                <HBox spacing="20" alignment="CENTER">
+                    <Button text="I am a Student" onAction="#showStudentPane" styleClass="home-button"/>
+                    <Button text="I am a Lecturer" onAction="#showLecturerPane" styleClass="home-button"/>
+                    <Button text="I am a Manager" onAction="#showManagerPane" styleClass="home-button"/>
+                    <Button text="View Timetable" onAction="#showTimetablePane" styleClass="home-button"/>
+                </HBox>
+            </VBox>
+            <VBox fx:id="studentPane" visible="false" managed="false">
+                <Label text="Student Attendance" styleClass="section-title"/>
+                <HBox spacing="10" styleClass="action-bar">
+                    <Button text="Mark Present" onAction="#markStudentPresent" styleClass="present-button"/>
+                </HBox>
+                <TableView fx:id="studentTable" styleClass="table-view" prefHeight="400.0">
+                    <columns>
+                        <TableColumn fx:id="studentIdCol" text="ID" prefWidth="100.0"/>
+                        <TableColumn fx:id="studentNameCol" text="Name" prefWidth="150.0"/>
+                        <TableColumn fx:id="studentEmailCol" text="Email" prefWidth="200.0"/>
+                        <TableColumn fx:id="studentCourseCol" text="Course" prefWidth="150.0"/>
+                        <TableColumn fx:id="studentAttendanceCol" text="Attendance" prefWidth="100.0"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            <VBox fx:id="lecturerPane" visible="false" managed="false">
+                <Label text="Lecturer Class Management" styleClass="section-title"/>
+                <HBox spacing="10" styleClass="action-bar">
+                    <Button text="Start Class" onAction="#startClass" styleClass="start-button"/>
+                    <Button text="End Class" onAction="#endClass" styleClass="end-button"/>
+                    <Button text="Cancel Class" onAction="#cancelClass" styleClass="cancel-button"/>
+                </HBox>
+                <TableView fx:id="lecturerTable" styleClass="table-view" prefHeight="400.0">
+                    <columns>
+                        <TableColumn fx:id="lecturerIdCol" text="ID" prefWidth="100.0"/>
+                        <TableColumn fx:id="lecturerNameCol" text="Name" prefWidth="150.0"/>
+                        <TableColumn fx:id="lecturerDateCol" text="Joining Date" prefWidth="120.0"/>
+                        <TableColumn fx:id="lecturerEmailCol" text="Email" prefWidth="200.0"/>
+                        <TableColumn fx:id="lecturerStatusCol" text="Class Status" prefWidth="100.0"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            <VBox fx:id="managerPane" visible="false" managed="false">
+                <Label text="Manager Dashboard" styleClass="section-title"/>
+                <TabPane tabClosingPolicy="UNAVAILABLE">
+                    <Tab text="Manage Students">
+                        <VBox spacing="10">
+                            <GridPane hgap="10" vgap="10" styleClass="form-grid">
+                                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="managerStudentIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="managerStudentNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="managerStudentEmailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Course:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <TextField fx:id="managerStudentCourseField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <HBox spacing="10" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                                    <Button text="Add Student" onAction="#addManagerStudent" styleClass="action-button"/>
+                                    <Button text="Update Student" onAction="#updateManagerStudent" styleClass="action-button"/>
+                                </HBox>
+                            </GridPane>
+                            <TableView fx:id="managerStudentTable" styleClass="table-view" prefHeight="200.0">
+                                <columns>
+                                    <TableColumn fx:id="managerStudentIdCol" text="ID" prefWidth="100.0"/>
+                                    <TableColumn fx:id="managerStudentNameCol" text="Name" prefWidth="150.0"/>
+                                    <TableColumn fx:id="managerStudentEmailCol" text="Email" prefWidth="200.0"/>
+                                    <TableColumn fx:id="managerStudentCourseCol" text="Course" prefWidth="150.0"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Manage Lecturers">
+                        <VBox spacing="10">
+                            <GridPane hgap="10" vgap="10" styleClass="form-grid">
+                                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="managerLecturerIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="managerLecturerNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Joining Date (YYYY-MM-DD):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="managerLecturerDateField" promptText="e.g., 2023-01-01" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Email:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <TextField fx:id="managerLecturerEmailField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <HBox spacing="10" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                                    <Button text="Add Lecturer" onAction="#addManagerLecturer" styleClass="action-button"/>
+                                    <Button text="Update Lecturer" onAction="#updateManagerLecturer" styleClass="action-button"/>
+                                </HBox>
+                            </GridPane>
+                            <TableView fx:id="managerLecturerTable" styleClass="table-view" prefHeight="200.0">
+                                <columns>
+                                    <TableColumn fx:id="managerLecturerIdCol" text="ID" prefWidth="100.0"/>
+                                    <TableColumn fx:id="managerLecturerNameCol" text="Name" prefWidth="150.0"/>
+                                    <TableColumn fx:id="managerLecturerDateCol" text="Joining Date" prefWidth="120.0"/>
+                                    <TableColumn fx:id="managerLecturerEmailCol" text="Email" prefWidth="200.0"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Manage Timetable">
+                        <VBox spacing="10">
+                            <GridPane hgap="10" vgap="10" styleClass="form-grid">
+                                <Label text="Course Code:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="timetableCourseField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Lecturer:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="timetableLecturerField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Day:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <ChoiceBox fx:id="timetableDayChoice" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Time (HH:MM-HH:MM):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <TextField fx:id="timetableTimeField" promptText="e.g., 09:00-11:00" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <Label text="Room:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <TextField fx:id="timetableRoomField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                <HBox spacing="10" GridPane.rowIndex="5" GridPane.columnIndex="1">
+                                    <Button text="Add to Timetable" onAction="#addTimetableEntry" styleClass="action-button"/>
+                                </HBox>
+                            </GridPane>
+                            <TableView fx:id="timetableTable" styleClass="table-view" prefHeight="200.0">
+                                <columns>
+                                    <TableColumn fx:id="timetableCourseCol" text="Course" prefWidth="120.0"/>
+                                    <TableColumn fx:id="timetableLecturerCol" text="Lecturer" prefWidth="120.0"/>
+                                    <TableColumn fx:id="timetableDayCol" text="Day" prefWidth="100.0"/>
+                                    <TableColumn fx:id="timetableTimeCol" text="Time" prefWidth="120.0"/>
+                                    <TableColumn fx:id="timetableRoomCol" text="Room" prefWidth="100.0"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+            <VBox fx:id="timetablePane" visible="false" managed="false">
+                <Label text="Timetable" styleClass="section-title"/>
+                <TableView fx:id="timetableTable" styleClass="table-view" prefHeight="400.0">
+                    <columns>
+                        <TableColumn fx:id="timetableCourseCol" text="Course" prefWidth="120.0"/>
+                        <TableColumn fx:id="timetableLecturerCol" text="Lecturer" prefWidth="120.0"/>
+                        <TableColumn fx:id="timetableDayCol" text="Day" prefWidth="100.0"/>
+                        <TableColumn fx:id="timetableTimeCol" text="Time" prefWidth="120.0"/>
+                        <TableColumn fx:id="timetableRoomCol" text="Room" prefWidth="100.0"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>
